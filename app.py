@@ -38,7 +38,7 @@ def train():
 
 df, model = train()
 
-st.title("⚽ El Clasico Predictor")
+st.title("⚽ Galib's El Clasico Predictor")
 home = st.selectbox("Home team", TEAMS)
 away = TEAMS[1 - TEAMS.index(home)]
 st.write(f"Away team: **{away}**")
