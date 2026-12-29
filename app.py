@@ -1,8 +1,31 @@
+import base64
+from pathlib import Path
+
 import pandas as pd
 import streamlit as st
 from sklearn.linear_model import LogisticRegression
 
 TEAMS = ["Barcelona", "Real Madrid"]
+
+st.set_page_config(page_title="Galib's El Clasico Predictor", page_icon="⚽")
+
+
+def set_background(file):
+    path = Path(__file__).parent / file
+    if not path.exists():
+        return
+    data = base64.b64encode(path.read_bytes()).decode()
+    st.markdown(f"""<style>
+    .stApp {{
+        background: linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)),
+                    url("data:image/jpeg;base64,{data}") center / cover fixed;
+    }}
+    .stApp h1, .stApp h3, .stApp p, .stApp label {{ color: white; }}
+    .stApp button p, .stApp [data-baseweb="select"] * {{ color: initial; }}
+    </style>""", unsafe_allow_html=True)
+
+
+set_background("background.jpg")
 
 
 def make_features(df, home, away, is_league, season):
