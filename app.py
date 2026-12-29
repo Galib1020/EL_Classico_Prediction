@@ -44,12 +44,21 @@ away = TEAMS[1 - TEAMS.index(home)]
 st.write(f"Away team: **{away}**")
 competition = st.selectbox("Competition", ["La Liga", "Cup (Copa / Supercopa / UCL)"])
 
+latest = int(df["season"].max())
+season = st.selectbox("Season", list(range(latest, 1997, -1)),
+                      format_func=lambda y: f"{y}-{(y + 1) % 100:02d}")
+
 if st.button("Predict"):
-    f = make_features(df, home, away, int(competition == "La Liga"), 2026)
+    f = make_features(df, home, away, int(competition == "La Liga"), season)
     p = dict(zip(model.classes_, model.predict_proba(pd.DataFrame([f]))[0]))
     for label, value in [(f"{home} win", p["Home"]), ("Draw", p["Draw"]), (f"{away} win", p["Away"])]:
         st.write(f"{label}: **{value:.0%}**")
         st.progress(float(value))
+
+    played = df[df["season"] == season]
+    if not played.empty:
+        st.subheader("Actual results in this season")
+        st.dataframe(played[["competition", "home", "home_goals", "away_goals", "away"]], hide_index=True)
 
 st.caption("Student project. Test accuracy 47.4%, same as the baseline. "
            "These are rough estimates, not reliable predictions.")
