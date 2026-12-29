@@ -1,4 +1,4 @@
-Live app: https://apnar-app-link.streamlit.app
+https://galibs-el-clasico-predictor.streamlit.app
 
 # EL_Classico_Prediction
 # El Clasico Match Prediction
